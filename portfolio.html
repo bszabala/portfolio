@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basilio Zabala Jr — Software Engineer</title>
+<meta name="description" content="Portfolio of Basilio Zabala Jr — full-stack developer building Laravel applications, REST APIs, and modern web & mobile experiences.">
+
+<!--
+  PORTFOLIO TEMPLATE — "CINEMATIC" THEME
+  Customization guide:     1. Replace "Basilio Zabala Jr" and all copy throughout sections.
+    2. Update the monogram initials in .logo-mark (search "AR").
+    3. Swap skill categories, project cards, timeline entries, and contact info.
+    4. Replace all href="#" with real links (resume, social profiles, email).
+    5. Adjust --hue in :root to shift the entire accent palette.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   DESIGN TOKENS
+   ================================================================ */
+:root {
+  /* Palette — shift --hue to retheme the entire site */
+  --hue: 250;
+  --bg-deep:       hsl(230, 15%, 7%);
+  --bg-surface:    hsl(230, 12%, 11%);
+  --bg-elevated:   hsl(230, 10%, 15%);
+  --bg-card:       hsl(230, 12%, 13%);
+  --border-subtle: hsl(230, 10%, 18%);
+  --border-medium: hsl(230, 8%, 24%);
+  --text-primary:  hsl(0, 0%, 93%);
+  --text-secondary:hsl(0, 0%, 64%);
+  --text-muted:    hsl(0, 0%, 44%);
+  --accent:        hsl(var(--hue), 72%, 62%);
+  --accent-dim:    hsl(var(--hue), 50%, 18%);
+  --accent-glow:   hsl(var(--hue), 72%, 62%, 0.15);
+  --success:       hsl(155, 60%, 48%);
+  --warning:       hsl(38, 90%, 55%);
+
+  /* Typography */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --max-w:    1100px;
+  --gutter:   clamp(20px, 5vw, 60px);
+  --section:  clamp(80px, 12vh, 140px);
+
+  /* Motion */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:  180ms;
+  --dur-med:   350ms;
+  --dur-slow:  600ms;
+}
+
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1vw, 17px);
+  line-height: 1.7;
+  color: var(--text-primary);
+  background: var(--bg-deep);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-deep);
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ================================================================
+   LAYOUT UTILITIES
+   ================================================================ */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+
+.section {
+  padding: var(--section) 0;
+  position: relative;
+}
+
+.section + .section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-subtle) 20%, var(--border-subtle) 80%, transparent);
+}
+
+/* ================================================================
+   REVEAL ANIMATION SYSTEM
+   ================================================================ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="left"] {
+  transform: translateX(-30px);
+}
+[data-reveal="right"] {
+  transform: translateX(30px);
+}
+[data-reveal="scale"] {
+  transform: scale(0.95);
+}
+[data-reveal].revealed {
+  transform: none;
+}
+
+/* Stagger children */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+[data-stagger].revealed > * { opacity: 1; transform: none; }
+[data-stagger].revealed > *:nth-child(1) { transition-delay: 0ms; }
+[data-stagger].revealed > *:nth-child(2) { transition-delay: 80ms; }
+[data-stagger].revealed > *:nth-child(3) { transition-delay: 160ms; }
+[data-stagger].revealed > *:nth-child(4) { transition-delay: 240ms; }
+[data-stagger].revealed > *:nth-child(5) { transition-delay: 320ms; }
+[data-stagger].revealed > *:nth-child(6) { transition-delay: 400ms; }
+[data-stagger].revealed > *:nth-child(7) { transition-delay: 480ms; }
+[data-stagger].revealed > *:nth-child(8) { transition-delay: 560ms; }
+
+/* ================================================================
+   HEADER / NAVIGATION
+   ================================================================ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 var(--gutter);
+  transition: background var(--dur-med) ease, box-shadow var(--dur-med) ease;
+}
+.header.scrolled {
+  background: hsla(230, 15%, 7%, 0.88);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+.nav {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), hsl(calc(var(--hue) + 30), 60%, 50%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bg-deep);
+  letter-spacing: -0.02em;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+.logo:hover .logo-mark { transform: rotate(-4deg) scale(1.05); }
+
+.logo-text {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  transition: color var(--dur-fast), background var(--dur-fast);
+  text-decoration: none;
+}
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.nav-cta {
+  margin-left: 8px;
+  padding: 9px 20px !important;
+  background: var(--accent) !important;
+  color: var(--bg-deep) !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) !important;
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+/* Mobile nav */
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background var(--dur-fast);
+  z-index: 102;
+}
+.nav-toggle:hover { background: var(--bg-elevated); }
+.nav-toggle-bar {
+  width: 20px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  position: relative;
+  transition: background var(--dur-fast);
+}
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  left: 0;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.nav-toggle-bar::before { top: -6px; }
+.nav-toggle-bar::after  { bottom: -6px; }
+
+/* Hamburger open state */
+.header.nav-open .nav-toggle-bar { background: transparent; }
+.header.nav-open .nav-toggle-bar::before { transform: translateY(6px) rotate(45deg); }
+.header.nav-open .nav-toggle-bar::after  { transform: translateY(-6px) rotate(-45deg); }
+
+/* Backdrop overlay */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  top: 72px;
+  z-index: 98;
+  background: hsla(230, 15%, 3%, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+.header.nav-open .nav-backdrop {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Body scroll lock */
+body.nav-open { overflow: hidden; }
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 85vw);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 88px 28px 40px;
+    background: var(--bg-surface);
+    border-left: 1px solid var(--border-subtle);
+    box-shadow: -16px 0 48px hsla(230, 15%, 3%, 0.5);
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--dur-med) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+    z-index: 99;
+  }
+  .header.nav-open .nav-links {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* Staggered link animations */
+  .nav-links li {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+  }
+  .header.nav-open .nav-links li {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .header.nav-open .nav-links li:nth-child(1) { transition-delay: 80ms; }
+  .header.nav-open .nav-links li:nth-child(2) { transition-delay: 140ms; }
+  .header.nav-open .nav-links li:nth-child(3) { transition-delay: 200ms; }
+  .header.nav-open .nav-links li:nth-child(4) { transition-delay: 260ms; }
+  .header.nav-open .nav-links li:nth-child(5) { transition-delay: 320ms; }
+
+  .nav-links a {
+    padding: 16px 16px;
+    font-size: 17px;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0;
+  }
+  .nav-links li:last-child a { border-bottom: none; }
+  .nav-cta { margin-left: 0; margin-top: 16px; text-align: center; border: 1px solid var(--accent); border-radius: 10px; }
+  .nav-toggle { display: flex; }
+}
+
+/* ================================================================
+   HERO SECTION
+   ================================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient glows — parallax-driven via JS */
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.hero-glow.primary {
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  animation: pulse-glow 8s ease-in-out infinite alternate;
+}
+.hero-glow.secondary {
+  bottom: -10%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, hsla(calc(var(--hue) + 60), 40%, 40%, 0.08) 0%, transparent 70%);
+  animation: pulse-glow 10s ease-in-out infinite alternate-reverse;
+}
+@keyframes pulse-glow {
+  from { opacity: 0.6; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.15); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--accent-dim);
+  border: 1px solid hsl(var(--hue), 40%, 25%);
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 32px;
+}
+.hero-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(47, 180, 120, 0.4); }
+  50%      { opacity: 0.8; box-shadow: 0 0 0 6px rgba(47, 180, 120, 0); }
+}
+
+.hero-name {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-bottom: 8px;
+}
+
+.hero-name-accent {
+  background: linear-gradient(135deg, var(--accent), hsl(calc(var(--hue) + 40), 65%, 60%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-role {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  letter-spacing: -0.01em;
+}
+
+.hero-role .typed-wrap {
+  color: var(--accent);
+  font-weight: 400;
+  position: relative;
+  display: inline;
+}
+
+.hero-role .typed-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  background: var(--accent);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+.hero-desc {
+  max-width: 52ch;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  margin-bottom: 40px;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all var(--dur-fast) var(--ease-spring);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-deep);
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px var(--accent-glow);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+.btn-ghost:hover {
+  border-color: var(--text-secondary);
+  background: var(--bg-elevated);
+}
+
+/* Hero stats strip */
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.hero-stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stat-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* ================================================================
+   ABOUT SECTION
+   ================================================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+}
+.about-text p:first-child {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.about-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.about-detail-row:last-child { border-bottom: none; }
+
+.about-detail-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.about-detail-val {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+/* ================================================================
+   SKILLS SECTION
+   ================================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.skill-category {
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 28px 26px;
+  background: var(--bg-card);
+  transition: border-color var(--dur-med), transform var(--dur-med) var(--ease-out);
+}
+.skill-category:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+}
+
+.skill-cat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+.skill-cat-icon.lang  { background: hsl(210, 80%, 18%); color: hsl(210, 90%, 65%); }
+.skill-cat-icon.front { background: hsl(155, 60%, 14%); color: hsl(155, 70%, 55%); }
+.skill-cat-icon.back  { background: hsl(30, 70%, 16%);  color: hsl(30, 80%, 60%); }
+.skill-cat-icon.infra { background: hsl(280, 50%, 16%); color: hsl(280, 60%, 65%); }
+.skill-cat-icon.tools { background: hsl(0, 50%, 16%);   color: hsl(0, 60%, 65%); }
+
+.skill-cat-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-pill {
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--dur-fast);
+}
+.skill-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+/* ================================================================
+   PROJECTS SECTION
+   ================================================================ */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: start;
+  padding: 32px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-card);
+  transition: border-color var(--dur-med), transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med);
+  position: relative;
+}
+.project-card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px hsla(230, 15%, 3%, 0.4);
+}
+
+.project-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.project-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.project-desc {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  max-width: 58ch;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.project-tag {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid hsl(var(--hue), 40%, 22%);
+}
+
+.project-links {
+  display: flex;
+  gap: 16px;
+}
+
+.project-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color var(--dur-fast);
+}
+.project-link:hover { color: var(--accent); }
+.project-link svg { width: 14px; height: 14px; }
+
+/* Featured project card — alternate layout */
+.project-card.featured {
+  grid-template-columns: 1fr;
+  border-color: var(--accent-dim);
+  background: linear-gradient(135deg, var(--bg-card), hsl(var(--hue), 15%, 10%));
+}
+
+.project-card.featured::before {
+  content: "FEATURED";
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  padding: 4px 10px;
+  border: 1px solid var(--accent-dim);
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .project-card { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
+}
+
+/* ================================================================
+   EXPERIENCE / TIMELINE
+   ================================================================ */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--border-subtle));
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 44px;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -40px;
+  top: 6px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg-deep);
+  z-index: 1;
+  transition: background var(--dur-fast);
+}
+.timeline-item:first-child .timeline-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.timeline-role {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.timeline-org {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.timeline-desc {
+  color: var(--text-secondary);
+  max-width: 56ch;
+  font-size: 0.95rem;
+}
+
+.timeline-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.timeline-tech span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+/* ================================================================
+   CONTACT SECTION
+   ================================================================ */
+.contact-inner {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-heading {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+  line-height: 1.15;
+}
+
+.contact-text {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+.contact-email-link {
+  display: inline-block;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 600;
+  color: var(--accent);
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--accent-dim);
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+  margin-bottom: 48px;
+}
+.contact-email-link:hover {
+  border-color: var(--accent);
+}
+
+.contact-socials {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all var(--dur-fast);
+  text-decoration: none;
+}
+.social-link:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: var(--accent-dim);
+  transform: translateY(-2px);
+}
+
+.social-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.footer {
+  padding: 32px 0 40px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.footer a { transition: color var(--dur-fast); }
+.footer a:hover { color: var(--text-secondary); }
+
+/* ================================================================
+   SCROLL-TO-TOP BUTTON
+   ================================================================ */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all var(--dur-med) var(--ease-out);
+  z-index: 50;
+}
+.scroll-top.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.scroll-top:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.scroll-top:hover svg { stroke: var(--bg-deep); }
+.scroll-top svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--text-secondary);
+  stroke-width: 2;
+  fill: none;
+  transition: stroke var(--dur-fast);
+}
+
+/* ================================================================
+   UTILITY: NOISE TEXTURE OVERLAY
+   ================================================================ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="siteHeader" role="banner">
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="#" class="logo" aria-label="Basilio Zabala Jr — Home">
+      <span class="logo-mark" aria-hidden="true">BZ</span>
+      <span class="logo-text">Basilio Zabala Jr</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+  </nav>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-glow primary" aria-hidden="true"></div>
+  <div class="hero-glow secondary" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <div class="hero-badge" data-reveal>
+      <span class="hero-badge-dot" aria-hidden="true"></span>
+      Available for new opportunities
+    </div>
+
+    <h1 class="hero-name" data-reveal>
+      Hi, I'm <span class="hero-name-accent">Basilio Zabala Jr</span>
+    </h1>
+
+    <p class="hero-role" data-reveal>
+      Full-Stack Engineer who builds <span class="typed-wrap"><span class="typed-text" id="typedText"></span><span class="typed-cursor" aria-hidden="true"></span></span>.
+    </p>
+
+    <p class="hero-desc" data-reveal>
+      I build complete web applications end-to-end — from Laravel backends and REST APIs to Vue frontends and mobile apps with React Native. I care about writing clean, maintainable code that ships fast and runs reliably in production.
+    </p>
+
+    <div class="hero-actions" data-reveal>
+      <a href="#projects" class="btn btn-primary">Explore My Work →</a>
+      <a href="#" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
+    </div>
+
+    <div class="hero-stats" data-stagger>
+      <div class="hero-stat">
+        <div class="hero-stat-value">7+</div>
+        <div class="hero-stat-label">Years in Maritime IT</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">5+</div>
+        <div class="hero-stat-label">Government Systems</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">24/7</div>
+        <div class="hero-stat-label">Vessel Monitoring</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">3</div>
+        <div class="hero-stat-label">Coast Guard Deployments</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text" data-reveal="left">
+        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 24px; letter-spacing: -0.02em;">
+          A bit about me.
+        </h2>
+        <p>
+          I'm a full-stack developer focused on building mission-critical systems for government and maritime operations. I've spent years delivering production applications for the Philippine Coast Guard — from training management platforms to real-time vessel monitoring systems.
+        </p>
+        <p>
+          My work sits at the intersection of Laravel backends, VueJS frontends, and the reliability demands of government infrastructure. I'm comfortable across the entire stack — writing the code, deploying it to secured servers, and keeping it running 24/7 when lives and national security depend on it.
+        </p>
+        <p>
+          Beyond web applications, I've worked with maritime data systems including AIS (Automatic Identification System) tracking, enabling real-time vessel position monitoring and search and rescue coordination across the Philippine archipelago.
+        </p>
+        <p>
+          I also leverage AI coding agents like GitHub Copilot and Claude to accelerate development — using them for code generation, refactoring, debugging, and rapid prototyping while maintaining code quality and understanding.
+        </p>
+      </div>
+
+      <div class="about-details" data-reveal="right">
+        <div class="about-detail-row">
+          <span class="about-detail-key">Location</span>
+          <span class="about-detail-val">Cavite, Philippines · Remote-first</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="about-detail-key">Focus</span>
+          <span class="about-detail-val">Maritime IT · Government Systems</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="about-detail-key">Primary Stack</span>
+          <span class="about-detail-val">Laravel · VueJS · MySQL</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="about-detail-key">Current Role</span>
+          <span class="about-detail-val">Software Engineer · Phil. Coast Guard</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="about-detail-key">Interests</span>
+          <span class="about-detail-val">AIS Tracking, Maritime Domain Awareness</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="about-detail-key">Open To</span>
+          <span class="about-detail-val">Senior / Lead Roles</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="container">
+    <div style="margin-bottom: 48px;" data-reveal>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; margin-bottom: 10px;">Skills &amp; tools.</h2>
+      <p style="color: var(--text-secondary); max-width: 48ch;">
+        The technologies I reach for — and the ones I've battle-tested in production.
+      </p>
+    </div>
+
+    <div class="skills-grid" data-stagger>
+      <div class="skill-category">
+        <div class="skill-cat-icon lang" aria-hidden="true">⌘</div>
+        <h3 class="skill-cat-title">Languages</h3>
+        <div class="skill-list">
+          <span class="skill-pill">PHP</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">HTML</span>
+          <span class="skill-pill">CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon front" aria-hidden="true">◆</div>
+        <h3 class="skill-cat-title">Frontend &amp; Mobile</h3>
+        <div class="skill-list">
+          <span class="skill-pill">VueJS</span>
+          <span class="skill-pill">Inertia.js</span>
+          <span class="skill-pill">AngularJS</span>
+          <span class="skill-pill">React Native</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon back" aria-hidden="true">▲</div>
+        <h3 class="skill-cat-title">Backend &amp; Data</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Laravel</span>
+          <span class="skill-pill">REST APIs</span>
+          <span class="skill-pill">MySQL</span>
+          <span class="skill-pill">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon infra" aria-hidden="true">◎</div>
+        <h3 class="skill-cat-title">Infrastructure</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Kubernetes</span>
+          <span class="skill-pill">Linux</span>
+          <span class="skill-pill">Apache</span>
+          <span class="skill-pill">Nginx</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon tools" aria-hidden="true">⬡</div>
+        <h3 class="skill-cat-title">Tools &amp; Workflow</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Git</span>
+          <span class="skill-pill">GitHub</span>
+          <span class="skill-pill">Bitbucket</span>
+          <span class="skill-pill">JIRA</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon lang" aria-hidden="true">⚡</div>
+        <h3 class="skill-cat-title">AI-Assisted Development</h3>
+        <div class="skill-list">
+          <span class="skill-pill">GitHub Copilot</span>
+          <span class="skill-pill">Cursor</span>
+          <span class="skill-pill">Claude</span>
+          <span class="skill-pill">ChatGPT</span>
+          <span class="skill-pill">Agentic Workflows</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="container">
+    <div style="margin-bottom: 48px;" data-reveal>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; margin-bottom: 10px;">Selected projects.</h2>
+      <p style="color: var(--text-secondary); max-width: 48ch;">
+        A handful of things I've built or contributed to — from production systems to weekend experiments.
+      </p>
+    </div>
+
+    <div class="projects-list" data-stagger>
+
+      <article class="project-card featured">
+        <div>
+          <span class="project-number">01</span>
+          <h3 class="project-title">COBTMS — Philippine Coast Guard</h3>
+          <p class="project-desc">
+            A training management system for the Philippine Coast Guard that monitors on-board training for cadets. Tracks training progress, evaluates competency assessments, manages vessel assignments, and generates compliance reports — deployed in production for official Coast Guard use.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Laravel</span>
+            <span class="project-tag">VueJS</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">Government</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://cobtms.coastguard.gov.ph/" class="project-link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live
+          </a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <span class="project-number">02</span>
+          <h3 class="project-title">CGSISARR — Philippine Coast Guard</h3>
+          <p class="project-desc">
+            A Search and Rescue Information System that enables real-time monitoring of SAR unit performance across the Philippines. Tracks incident responses, generates operational reports, and provides technology-based reporting for Coast Guard operations.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Laravel</span>
+            <span class="project-tag">VueJS</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">Government</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://cgsisarr.coastguard.gov.ph/" class="project-link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live
+          </a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <span class="project-number">03</span>
+          <h3 class="project-title">NAIS — Philippine Coast Guard</h3>
+          <p class="project-desc">
+            The National Automatic Identification System (NAIS) for monitoring vessels within the Philippine Coast Guard's Area of Responsibility. Tracks real-time ship positions, speed, course, and identity data using AIS radio transmissions — enabling maritime domain awareness, search and rescue coordination, and enforcement of maritime laws.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Laravel</span>
+            <span class="project-tag">VueJS</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">Maritime</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://nais.hcgwceisc.org/" class="project-link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live
+          </a>
+        </div>
+      </article>
+
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="container">
+    <div style="margin-bottom: 48px;" data-reveal>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; margin-bottom: 10px;">Experience.</h2>
+      <p style="color: var(--text-secondary); max-width: 48ch;">
+        Where I've been, and what I've been building.
+      </p>
+    </div>
+
+    <div class="timeline" data-reveal>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-date">2021 — Present</div>
+        <h3 class="timeline-role">Software Engineer | Full-time</h3>
+        <div class="timeline-org">Philippine Coast Guard</div>
+        <p class="timeline-desc">
+          Lead developer on three production systems serving the Philippine Coast Guard: COBTMS tracks cadet training progress, competency assessments, and vessel assignments across the fleet; CGSISARR enables real-time monitoring of search and rescue unit performance and incident response reporting nationwide; and NAIS monitors vessel positions, speed, and identity via AIS radio transmissions across the Philippines' Area of Responsibility for maritime domain awareness and law enforcement.
+        </p>
+        <div class="timeline-tech">
+          <span>Laravel</span>
+          <span>VueJS</span>
+          <span>Angular</span>
+          <span>MySQL</span>
+          <span>PostgreSQL</span>
+          <span>Linux Server</span>
+          <span>Docker</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-date">2020 — 2021</div>
+        <h3 class="timeline-role">Full Stack Developer | Full-time</h3>
+        <div class="timeline-org">AD Group</div>
+        <p class="timeline-desc">
+          Maintained and optimized a Symfony-based web application with VueJS frontend, improving MySQL query performance and streamlining Docker configurations for production deployments. Collaborated with a founding team to build the Apartments and Developments property platform from the ground up as a Frontend Developer, implementing responsive interfaces with Angular.
+        </p>
+        <div class="timeline-tech">
+          <span>Symfony</span>
+          <span>VueJS</span>
+          <span>Angular</span>
+          <span>MySQL</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-date">2018 — 2020</div>
+        <h3 class="timeline-role">Web Developer | Full-time</h3>
+        <div class="timeline-org">Intechsive Software Development</div>
+        <p class="timeline-desc">
+          Worked on existing web applications with PHP and Vue, created responsive frontends with HTML/CSS/JavaScript, and worked on MySQL and Neo4j databases and Git workflows with Bitbucket.
+        </p>
+        <div class="timeline-tech">
+          <span>PHP</span>
+          <span>Vue</span>
+          <span>MySQL</span>
+          <span>Neo4j</span>
+          <span>Git</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-date">2016 — 2018</div>
+        <h3 class="timeline-role">Junior Web Developer</h3>
+        <div class="timeline-org">First Engineering Role</div>
+        <p class="timeline-desc">
+          Started building websites with HTML, CSS, and JavaScript. Learned server-side PHP, set up my first Linux environments, and discovered that the hardest bugs live in the plumbing, not the features.
+        </p>
+        <div class="timeline-tech">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>PHP</span>
+          <span>Linux</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-inner" data-reveal="scale">
+      <h2 class="contact-heading">
+        Let's build something<br>that lasts.
+      </h2>
+      <p class="contact-text">
+        I'm looking for full-stack or backend roles where I can build complete applications with Laravel and Vue, work with modern APIs, and contribute to a team that values clean code and shipping. Open to remote or hybrid opportunities.
+      </p>
+      <a href="mailto:bszabala93@gmail.com" class="contact-email-link">bszabala93@gmail.com</a>
+      <div class="contact-socials">
+        <a href="https://github.com/bszabala" class="social-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+
+        <a href="https://www.linkedin.com/in/basilio-zabala-05a232166/" class="social-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span>© <span id="footerYear"></span> Basilio Zabala Jr. All rights reserved.</span>
+      <span>Designed &amp; built with care — <a href="#top">back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SCROLL TO TOP ============ -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+(function () {
+  'use strict';
+
+  /* --- Header scroll effect --- */
+  const header = document.getElementById('siteHeader');
+  const scrollBtn = document.getElementById('scrollTop');
+  const glowPrimary = document.querySelector('.hero-glow.primary');
+  const glowSecondary = document.querySelector('.hero-glow.secondary');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        header.classList.toggle('scrolled', y > 40);
+        scrollBtn.classList.toggle('visible', y > 500);
+
+        // Parallax on hero glows — primary moves slower, secondary faster
+        if (!prefersReduced && y < window.innerHeight * 1.5) {
+          const rate1 = y * 0.15;
+          const rate2 = y * 0.25;
+          if (glowPrimary)  glowPrimary.style.transform  = 'translate3d(0,' + rate1 + 'px,0)';
+          if (glowSecondary) glowSecondary.style.transform = 'translate3d(0,' + rate2 + 'px,0)';
+        }
+
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* --- Mobile nav toggle --- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  const navBackdrop = document.getElementById('navBackdrop');
+
+  function openNav() {
+    header.classList.add('nav-open');
+    document.body.classList.add('nav-open');
+    navToggle.setAttribute('aria-expanded', 'true');
+    navToggle.setAttribute('aria-label', 'Close navigation');
+  }
+  function closeNav() {
+    header.classList.remove('nav-open');
+    document.body.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open navigation');
+  }
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = header.classList.contains('nav-open');
+    isOpen ? closeNav() : openNav();
+  });
+
+  // Close on backdrop click
+  navBackdrop.addEventListener('click', closeNav);
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('nav-open')) {
+      closeNav();
+      navToggle.focus();
+    }
+  });
+
+  // Close on link click
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') closeNav();
+  });
+
+  /* --- Scroll reveal (Intersection Observer) --- */
+  const revealEls = document.querySelectorAll('[data-reveal], [data-stagger]');
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('revealed'));
+  }
+
+  /* --- Scroll to top --- */
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* --- Typing animation --- */
+  const phrases = [
+    'full-stack applications from scratch',
+    'Laravel backends & REST APIs',
+    'modern frontends with Vue & Angular',
+    'cross-platform mobile apps',
+    'systems that ship and scale'
+  ];
+  const typedEl = document.getElementById('typedText');
+  const cursorEl = typedEl?.nextElementSibling;
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
+  let typeTimeout = null;
+
+  function typeTick() {
+    const current = phrases[phraseIdx];
+
+    if (!isDeleting) {
+      typedEl.textContent = current.slice(0, charIdx + 1);
+      charIdx++;
+
+      if (charIdx === current.length) {
+        // Pause at end of phrase before deleting
+        typeTimeout = setTimeout(() => {
+          isDeleting = true;
+          typeTick();
+        }, 2200);
+        return;
+      }
+      typeTimeout = setTimeout(typeTick, 55 + Math.random() * 40);
+    } else {
+      typedEl.textContent = current.slice(0, charIdx - 1);
+      charIdx--;
+
+      if (charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        typeTimeout = setTimeout(typeTick, 400);
+        return;
+      }
+      typeTimeout = setTimeout(typeTick, 30);
+    }
+  }
+
+  // Start typing after a short delay so the reveal animation finishes first
+  if (typedEl) {
+    // Respect reduced-motion: just show all phrases without animation
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      typedEl.textContent = phrases[0];
+    } else {
+      setTimeout(typeTick, 800);
+    }
+  }
+
+  /* --- Footer year --- */
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
